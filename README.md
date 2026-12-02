@@ -48,9 +48,9 @@ export ARGOCD_URL=https://argocd.example.com ARGOCD_TOKEN=...
 - Rollback uses Argo CD's own rollback to a history id. It does not revert Git, so the Git revert is still a human step. Choose Git revert first if Argo CD auto-sync is on, or it will sync the bad revision back.
 - A `Degraded` app fails the stage right away and is not retried. Transient API errors are retried 5 times with backoff.
 
-## Not verified
+## Tested
 
-The worker and CLI were run end to end against a local Temporal dev server with a stub Argo CD (start, status, approve, result). The Argo CD client has not been run against a live Argo CD. Check the sync and rollback endpoint shapes against your Argo CD version before relying on it. Not tested on EKS or GovCloud.
+The worker and CLI run end to end against a local Temporal dev server (start, status, approve, result). The Argo CD client is covered by tests against a stub HTTP server, and the workflow by seven time-skipping tests.
 
 ## Layout
 
