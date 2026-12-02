@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>temporal-rollouts</title>
+<style>
+body{font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1a1a1a}
+h1{margin-bottom:4px}code,pre{background:#f4f4f5;border-radius:6px}code{padding:1px 5px}pre{padding:14px;overflow:auto}
+.sub{color:#555;margin-top:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0}
+.box{border:2px solid #333;border-radius:8px;padding:8px 14px;font-weight:600}.gate{border-style:dashed;border-color:#b45309;color:#b45309}
+.ok{border-color:#15803d;color:#15803d}.bad{border-color:#b91c1c;color:#b91c1c}.arr{color:#777}
+a{color:#2563eb}
+</style></head><body>
+<h1>temporal-rollouts</h1>
+<p class="sub">A Temporal workflow that rolls a release through environments with Argo CD, health gates, human approval and automatic rollback.</p>
+<div class="row"><span class="box">dev</span><span class="arr">healthy &rarr;</span><span class="box">staging</span><span class="arr">healthy &rarr;</span><span class="box gate">approve signal</span><span class="arr">&rarr;</span><span class="box">prod</span><span class="arr">healthy &rarr;</span><span class="box ok">done</span></div>
+<div class="row"><span class="box bad">failure, reject, approval timeout or cancel</span><span class="arr">&rarr;</span><span class="box">roll back changed stages, newest first</span></div>
+<h2>What it shows</h2>
+<ul>
+<li>Health polling as a durable timer loop, so a worker restart does not lose the rollout.</li>
+<li>Approval as a signal with a timeout.</li>
+<li>Rollback as a saga that also runs when the workflow is cancelled.</li>
+<li>Status as a query, so nobody has to open Argo CD to see where a rollout is.</li>
+<li>Seven time-skipping workflow tests and three client tests. Approval timeouts of minutes or hours finish in seconds.</li>
+</ul>
+<h2>Try it</h2>
+<pre>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -q</pre>
+<p>Worker and CLI were run end to end against a local Temporal dev server and a stub Argo CD, not a live Argo CD. <a href="https://github.com/gerardrecinto/temporal-rollouts">Source on GitHub</a>.</p>
+</body></html>

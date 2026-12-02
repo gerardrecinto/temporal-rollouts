@@ -1,0 +1,27 @@
+[project]
+name = "temporal-rollouts"
+version = "0.1.0"
+description = "Temporal workflow that rolls an app through environments with Argo CD, health gates, an approval step and automatic rollback"
+requires-python = ">=3.10"
+dependencies = ["temporalio>=1.8"]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+rollouts-worker = "rollouts.worker:main"
+rollouts = "rollouts.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
